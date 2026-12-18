@@ -1848,8 +1848,8 @@
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
               View Digital Invite
             </button>
-            <a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfnu44alYUvcIrPd6yk5sBDnRKGZErEyT8GJRLJxAzapvp46w/viewform?usp=sharing&ouid=102992111113609336954" target="_blank" rel="noopener">
-              Open Live Scorecard
+            <a class="text-link" href="https://app.cookoff.dev/join/CRxn2ucLoanL5jvo" target="_blank" rel="noopener">
+              Open Cookoff Scorecard
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
             <a class="text-link" href="#photowall">Day-Of Photo Wall</a>
@@ -2021,12 +2021,16 @@
 
           <aside class="scorecard-box glass-surface" data-reveal style="transition-delay: 80ms;">
             <h3>Cast Your Vote</h3>
-            <p>Submit one quick form for each dish you taste. No phone handy? House screens will be set up at the hall for scoring.</p>
-            <div class="rule-note">
-              <strong>Fairness Rules:</strong> Made a typo? Just re-submit for that dish; only your <em>latest</em> entry counts. Only guests who taste a dish may score it. (If portions are large, we may switch from total score to average score.)
+            <p>We score with <strong>Cookoff</strong>. Scan the code or tap the button to join <em>Iron Chef 2026</em> in your phone's browser (or the Cookoff iOS app), then score each dish you taste. No phone handy? House screens will be set up at the hall for scoring.</p>
+            <div class="qr-card" style="margin:14px auto 16px;max-width:220px;">
+              <img src="assets/cookoff-qr.png" alt="QR code to join Iron Chef 2026 scoring on Cookoff" />
+              <p>app.cookoff.dev</p>
             </div>
-            <a class="btn btn-primary" style="width:100%;" href="https://docs.google.com/forms/d/e/1FAIpQLSfnu44alYUvcIrPd6yk5sBDnRKGZErEyT8GJRLJxAzapvp46w/viewform?usp=sharing&ouid=102992111113609336954" target="_blank" rel="noopener">
-              Open Live Scorecard Form
+            <div class="rule-note">
+              <strong>Fairness Rules:</strong> Made a typo? Just update your score for that dish; only your <em>latest</em> score counts. Only guests who taste a dish may score it. (If portions are large, we may switch from total score to average score.)
+            </div>
+            <a class="btn btn-primary" style="width:100%;" href="https://app.cookoff.dev/join/CRxn2ucLoanL5jvo" target="_blank" rel="noopener">
+              Open Cookoff Scorecard
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
           </aside>
@@ -2037,7 +2041,7 @@
           <div class="tasting-head">
             <div>
               <h3>My Party-Night Tasting Pad</h3>
-              <p>Keep track of every apple dish you sample right on your phone (saved locally in your browser), tally your 30-point notes, and check them off once submitted on the Google Form.</p>
+              <p>Keep track of every apple dish you sample right on your phone (saved locally in your browser), tally your 30-point notes, and check them off once scored in Cookoff.</p>
             </div>
             <span class="tasting-count" id="tastingSummary">0 Dishes Tracked</span>
           </div>
@@ -2899,7 +2903,7 @@
         : `${dishes.length} Dish${dishes.length === 1 ? '' : 'es'} · ${votedCount} Voted`;
 
       if (dishes.length === 0) {
-        tastingList.innerHTML = '<div class="tasting-empty">No dishes logged yet. Add the first apple dish you taste on party night to jot your 0–10 notes before submitting on the Google Form.</div>';
+        tastingList.innerHTML = '<div class="tasting-empty">No dishes logged yet. Add the first apple dish you taste on party night to jot your 0–10 notes before scoring it in Cookoff.</div>';
         return;
       }
 
