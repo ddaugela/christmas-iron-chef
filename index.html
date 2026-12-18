@@ -1813,7 +1813,7 @@
     <nav class="mobile-nav-list" aria-label="Mobile navigation">
       <a href="#ingredient" class="mobile-nav-link"><span>Secret Ingredient: Apples</span></a>
       <a href="#schedule" class="mobile-nav-link"><span>Evening Schedule</span></a>
-      <a href="#scoring" class="mobile-nav-link"><span>Scorecard &amp; Tasting Pad</span></a>
+      <a href="#scoring" class="mobile-nav-link"><span>Scorecard</span></a>
       <a href="#photowall" class="mobile-nav-link"><span>Live Photo Wall</span></a>
       <a href="#faq" class="mobile-nav-link"><span>Allergies &amp; Guest Guide</span></a>
       <a href="#invite" class="mobile-nav-link"><span>Share Invite &amp; Calendar</span></a>
@@ -1977,7 +1977,7 @@
       </div>
     </section>
 
-    <!-- Screen 4: Draw for Judges, Popular Vote, Tasting Pad & Prizes -->
+    <!-- Screen 4: Draw for Judges, Popular Vote & Prizes -->
     <section id="scoring">
       <div class="section-bg">
         <img src="assets/bg-scoring-crystal.jpg" data-parallax="0.14" alt="" aria-hidden="true" />
@@ -2042,25 +2042,6 @@
           </aside>
         </div>
 
-        <!-- Interactive Party-Night Tasting Pad -->
-        <div class="tasting-pad glass-surface" id="tastingPad" data-reveal>
-          <div class="tasting-head">
-            <div>
-              <h3>My Party-Night Tasting Pad</h3>
-              <p>Keep track of every apple dish you sample right on your phone (saved locally in your browser), tally your 30-point notes, and check them off once scored in Cookoff.</p>
-            </div>
-            <span class="tasting-count" id="tastingSummary">0 Dishes Tracked</span>
-          </div>
-          <form class="tasting-form" id="tastingForm">
-            <input type="text" class="field-input" id="dishNameInput" placeholder="Add an apple dish..." aria-label="Dish name" required />
-            <select class="field-select" id="dishCatInput" aria-label="Dish category">
-              <option value="Savoury">Savoury</option>
-              <option value="Sweet">Sweet</option>
-            </select>
-            <button type="submit" class="btn btn-primary">Add Dish</button>
-          </form>
-          <div class="tasting-list" id="tastingList"></div>
-        </div>
 
         <!-- Interactive 3D Golden Trophy & Championship Prizes -->
         <div class="trophy-prizes-layout">
@@ -2731,25 +2712,6 @@
       syncSnowState();
     }
 
-    // Festive Spark Celebration Helper (for Tasting Pad Votes)
-    function burstSparks(x, y) {
-      if (prefersReduced) return;
-      const colors = ['#C01926', '#E4B14C', '#1B5A38', '#D62432'];
-      for (let i = 0; i < 12; i++) {
-        const dot = document.createElement('span');
-        dot.className = 'spark-burst';
-        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
-        const dist = 28 + Math.random() * 36;
-        dot.style.left = `${x}px`;
-        dot.style.top = `${y}px`;
-        dot.style.background = colors[i % colors.length];
-        dot.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
-        dot.style.setProperty('--dy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
-        document.body.appendChild(dot);
-        setTimeout(() => dot.remove(), 750);
-      }
-    }
-
     // Live countdown to Sat Dec 19, 2026 3:30 PM MST (UTC-7)
     const eventTime = new Date('2026-12-19T15:30:00-07:00').getTime();
     function tick() {
@@ -2877,123 +2839,6 @@
       showToast('Calendar invite downloaded (.ics).');
     }
 
-    // Interactive Party-Night Dish Tasting Pad
-    const TASTING_KEY = 'cic2026_tasting_pad';
-    const tastingForm = document.getElementById('tastingForm');
-    const dishNameInput = document.getElementById('dishNameInput');
-    const dishCatInput = document.getElementById('dishCatInput');
-    const tastingList = document.getElementById('tastingList');
-    const tastingSummary = document.getElementById('tastingSummary');
-
-    let dishes = [];
-    try {
-      const raw = localStorage.getItem(TASTING_KEY);
-      if (raw) dishes = JSON.parse(raw);
-    } catch (_) {}
-
-    function saveDishes() {
-      try { localStorage.setItem(TASTING_KEY, JSON.stringify(dishes)); } catch (_) {}
-    }
-    function clampScore(v) {
-      const n = parseInt(v, 10);
-      if (Number.isNaN(n)) return 0;
-      return Math.max(0, Math.min(10, n));
-    }
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-    }
-    function renderDishes() {
-      const votedCount = dishes.filter(d => d.voted).length;
-      tastingSummary.textContent = dishes.length === 0
-        ? '0 Dishes Tracked'
-        : `${dishes.length} Dish${dishes.length === 1 ? '' : 'es'} · ${votedCount} Voted`;
-
-      if (dishes.length === 0) {
-        tastingList.innerHTML = '<div class="tasting-empty">No dishes logged yet. Add the first apple dish you taste on party night to jot your 0–10 notes before scoring it in Cookoff.</div>';
-        return;
-      }
-
-      tastingList.innerHTML = dishes.map((d, idx) => {
-        const total = d.taste + d.pres + d.orig;
-        return `
-          <div class="dish-row ${d.voted ? 'voted' : ''}" data-idx="${idx}">
-            <div>
-              <div class="dish-title">${escapeHtml(d.name)}</div>
-              <span class="dish-cat">${escapeHtml(d.cat)}</span>
-            </div>
-            <div class="dish-score-field">
-              <label for="t-${idx}">Taste</label>
-              <input id="t-${idx}" type="number" inputmode="numeric" min="0" max="10" value="${d.taste}" data-field="taste" />
-            </div>
-            <div class="dish-score-field">
-              <label for="p-${idx}">Pitch</label>
-              <input id="p-${idx}" type="number" inputmode="numeric" min="0" max="10" value="${d.pres}" data-field="pres" />
-            </div>
-            <div class="dish-score-field">
-              <label for="o-${idx}">Orig.</label>
-              <input id="o-${idx}" type="number" inputmode="numeric" min="0" max="10" value="${d.orig}" data-field="orig" />
-            </div>
-            <div class="dish-total" aria-label="Total score out of 30">${total}/30</div>
-            <div class="dish-actions">
-              <label class="dish-check">
-                <input type="checkbox" ${d.voted ? 'checked' : ''} data-field="voted" />
-                Voted
-              </label>
-              <button type="button" class="dish-remove" data-remove="${idx}" aria-label="Remove ${escapeHtml(d.name)}">×</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    tastingForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const name = dishNameInput.value.trim();
-      if (!name) return;
-      dishes.unshift({ name, cat: dishCatInput.value, taste: 8, pres: 8, orig: 8, voted: false });
-      dishNameInput.value = '';
-      saveDishes();
-      renderDishes();
-      showToast(`Added "${name}" to your tasting pad.`);
-    });
-
-    tastingList.addEventListener('input', e => {
-      const row = e.target.closest('.dish-row');
-      if (!row) return;
-      const idx = Number(row.dataset.idx);
-      const field = e.target.dataset.field;
-      if (field === 'taste' || field === 'pres' || field === 'orig') {
-        dishes[idx][field] = clampScore(e.target.value);
-        row.querySelector('.dish-total').textContent = `${dishes[idx].taste + dishes[idx].pres + dishes[idx].orig}/30`;
-        saveDishes();
-      }
-    });
-
-    tastingList.addEventListener('change', e => {
-      const row = e.target.closest('.dish-row');
-      if (!row) return;
-      const idx = Number(row.dataset.idx);
-      if (e.target.dataset.field === 'voted') {
-        dishes[idx].voted = e.target.checked;
-        if (e.target.checked) {
-          const rect = e.target.getBoundingClientRect();
-          burstSparks(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        }
-        saveDishes();
-        renderDishes();
-      }
-    });
-
-    tastingList.addEventListener('click', e => {
-      const btn = e.target.closest('[data-remove]');
-      if (!btn) return;
-      const idx = Number(btn.dataset.remove);
-      dishes.splice(idx, 1);
-      saveDishes();
-      renderDishes();
-    });
-
-    renderDishes();
   </script>
 </body>
 </html>
